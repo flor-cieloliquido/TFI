@@ -36,19 +36,55 @@ def obtener_producto_por_id(id_producto):
 
 def obtener_producto_por_nombre(nombre_producto):
     resultado = ejecutar_consulta(
-        "SELECT * FROM productos WHERE nombre = ?", (nombre_producto), traer_datos=True
+        "SELECT * FROM productos WHERE nombre = ?", (nombre_producto,), traer_datos=True
     )
-    for i in range (len (resultado)):
-        print(f"{resultado [i]}")
     return resultado if resultado else None
 
 def obtener_producto_por_categoria(categoria_producto):
     resultado = ejecutar_consulta(
-        "SELECT * FROM productos WHERE categoria = ?", (categoria_producto), traer_datos=True
+        "SELECT * FROM productos WHERE categoria = ?", (categoria_producto,), traer_datos=True
     )
-    for i in range (len (resultado)):
-        print(f"{resultado [i]}")
     return resultado if resultado else None
+
+
+
+
+
+def buscar_producto():
+    
+
+    while True:
+            mostrar_titulo("BUSCAR PRODUCTO")
+            print("1. Por ID")
+            print("2. Por Nombre")
+            print("3. Por Categoría")
+            print("0. Volver al menu anterior")
+            opcion = input("Elegí una opción: ").strip()
+            if opcion == "0":
+                break
+            elif opcion == "1":
+                id_producto = pedir_entero("ID del producto a buscar")
+                producto = obtener_producto_por_id(id_producto)
+                if producto is None:
+                        mostrar_error(f"No existe un producto con ID {id_producto}.")
+                        continue
+                mostrar_tabla([producto])
+            elif opcion == "2":
+                nombre_producto = pedir_texto("Nombre del producto a buscar")
+                productos = obtener_producto_por_nombre(nombre_producto)
+                if productos is None:
+                        mostrar_error(f"No existe un producto con el nombre {nombre_producto}.")
+                        continue
+                mostrar_tabla(productos)
+            elif opcion == "3":
+                categoria_producto = pedir_texto("Nombre de la categoría a buscar", obligatorio=False)
+                productos = obtener_producto_por_categoria(categoria_producto)
+                if productos is None:
+                        mostrar_error(f"No existe un producto con la categoría {categoria_producto}.")
+                        continue
+                mostrar_tabla(productos)
+            else:
+                mostrar_error("Ingrese una opción válida.")
 
 
 def reporte_stock():
