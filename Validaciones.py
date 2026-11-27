@@ -6,12 +6,12 @@ from Mensajes import mostrar_error
 def pedir_texto(mensaje, obligatorio=True, actual=None):
     while True:
         if actual is not None:
-            texto = input(f"{mensaje} [{actual}]: ").strip()
+            texto = input(f"{mensaje} [{actual}]: ").strip().title()
             if texto == "":
                 return actual
             return texto
 
-        texto = input(f"{mensaje}: ").strip()
+        texto = input(f"{mensaje}: ").strip().title()
         if texto == "" and obligatorio:
             mostrar_error("Este campo no puede estar vacío.")
             continue

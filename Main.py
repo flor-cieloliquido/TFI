@@ -1,6 +1,6 @@
 from colorama import Fore, init, Style
 from Base_de_datos import crear_tabla
-from CRUD import registrar_producto, ver_productos, actualizar_producto, eliminar_producto, reporte_stock
+from CRUD import registrar_producto, ver_productos, actualizar_producto, eliminar_producto, reporte_stock, buscar_producto
 from Mensajes import mostrar_error
 from Configuraciones import registrar_log
 
@@ -16,6 +16,7 @@ def mostrar_menu():
     print("3. Actualizar producto")
     print("4. Eliminar producto")
     print("5. Productos bajo stock")
+    print("6. Buscar producto")
     print("S. Salir")
 
 def main():
@@ -38,6 +39,8 @@ def main():
             eliminar_producto()
         elif opcion == "5":    
             reporte_stock()
+        elif opcion == "6":
+            buscar_producto()
         else:
             mostrar_error("Opción inválida. Probá de nuevo.")
 

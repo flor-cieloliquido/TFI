@@ -46,10 +46,6 @@ def obtener_producto_por_categoria(categoria_producto):
     )
     return resultado if resultado else None
 
-
-
-
-
 def buscar_producto():
     
 
@@ -85,7 +81,6 @@ def buscar_producto():
                 mostrar_tabla(productos)
             else:
                 mostrar_error("Ingrese una opción válida.")
-
 
 def reporte_stock():
     mostrar_titulo("PRODUCTOS BAJOS DE STOCK")
